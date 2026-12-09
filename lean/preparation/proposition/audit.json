@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set uses the one-dimensional zero-qubit space. Empty edge sets also give a constant state.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The comparison applies to each such graph, with the same graph chosen for both states.",
+      "definitions": "Fin n labels the n vertices and Fin n → Bool labels their joint computational basis.",
+      "dependencies": "The graph and basis types are supplied by Mathlib and the local Qubits abbreviation at Target line 7.",
+      "hypotheses": "SimpleGraph encodes symmetric, loopless adjacency. DecidableRel supplies the finite edge enumeration.",
+      "nonvacuity": "The graph type includes graphs with edges, including connected graphs and nontrivial cuts.",
+      "quantifiers": "The target ranges over every natural size and every simple graph on that labeled set.",
+      "scope_and_credit": "Paper p. 2 §§II.A and II.C define the vertex and edge sets and associate one qubit to each vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either endpoint bit is zero the gate contributes the identity phase at that label.",
+      "clause": "controlled-z",
+      "conclusion": "The phases on |00⟩, |01⟩ and |10⟩ are one, while the phase on |11⟩ is minus one.",
+      "definitions": "For endpoint bits x_a and x_b the exponent x_a x_b is one exactly on the two-qubit basis state |11⟩.",
+      "dependencies": "Sym2.lift uses commutativity of natural multiplication to define the complex phase on unordered pairs.",
+      "hypotheses": "The endpoints are distinct for edges from the simple graph. Commutativity makes the phase independent of their order.",
+      "nonvacuity": "For any graph with an edge there are computational-basis labels having both endpoint bits one.",
+      "quantifiers": "The phase is defined for each unordered edge and each computational-basis label.",
+      "scope_and_credit": "This is the computational-basis CZ convention stated on pp. 2–3, §II.C, by Wu et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge product equals one. The resulting ket is the all-plus product on the original vertices.",
+      "clause": "spanning-subgraph-pure-state",
+      "conclusion": "The product of diagonal phases on the uniform amplitudes represents the stated spanning-subgraph ket.",
+      "definitions": "plusState assigns the amplitude (1/√2)^n. graphState multiplies it by the CZ phases of the chosen edges.",
+      "dependencies": "graphState uses the previously defined plusState and czPhase with a finite product over the edge set.",
+      "hypotheses": "Subgraphs keep the full vertex register, including vertices isolated by deleting edges.",
+      "nonvacuity": "The all-plus vector has nonzero entries and each phase has unit modulus, including for the empty edge set.",
+      "quantifiers": "For each edge subset the state is a function of every basis label on the original n vertices.",
+      "scope_and_credit": "This instantiates Eq. (1), p. 3, §II.C, on the spanning subgraphs defined in p. 2, §II.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the only contributing subset is empty and at one it is the full edge set. Zero exponents give one.",
+      "clause": "randomized-mixture",
+      "conclusion": "The powerset sum forms the density matrix obtained by forgetting the outcomes of the controlled-Z gates.",
+      "definitions": "The two cardinalities give the exponents for retained and omitted edges. vecMulVec with the conjugate forms the projector.",
+      "dependencies": "The construction uses the finite graph edge set, the powerset, complex scalar multiplication and graphState.",
+      "hypotheses": "Each original edge is independently retained with the common probability p. The probability hypothesis is imposed in the target.",
+      "nonvacuity": "The powerset includes the empty and full subsets, and the nonnegative weights sum to one for every admissible p.",
+      "quantifiers": "For each given graph and parameter the finite sum ranges over all subsets of precisely its edge set.",
+      "scope_and_credit": "Paper p. 3, §III, Eq. (2) and Definition III.1 / Eq. (4) describe this common-probability randomization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty cut gives the identity operation and the full cut gives matrix transpose. The density matrices have trace one.",
+      "clause": "fixed-computational-basis-cut",
+      "conclusion": "The resulting matrix has the partial transpose on A that occurs in the definition of bipartite negativity.",
+      "definitions": "The two piecewise labels exchange row and column bits on A and retain their respective bits on its complement.",
+      "dependencies": "transposePart depends on Finset.piecewise and the common computational-basis type for rows and columns.",
+      "hypotheses": "The computational basis is the qubit product basis. The same A is used at both probabilities.",
+      "nonvacuity": "Cuts with both sides nonempty exist for n at least two, and the statement includes cuts with crossing edges.",
+      "quantifiers": "A ranges over all finite subsets of the vertex labels. Its complement is determined by the same vertex set.",
+      "scope_and_credit": "Paper p. 4, Prop. V.1 gives the partition convention and p. 5, §V after Eq. (11) specifies transposition on A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the separable all-plus state at p = 0 the partially transposed projector is positive with trace norm one.",
+      "clause": "normalized-negativity",
+      "conclusion": "Subtracting one and dividing by two gives exactly the normalization of the source definition.",
+      "definitions": "The real part of the trace of the positive square root of XᴴX is the trace norm, since the trace is already real.",
+      "dependencies": "MatrixOrder supplies the positive matrix square root in CFC, and Matrix trace and conjugate transpose supply the other operations.",
+      "hypotheses": "XᴴX is positive semidefinite. The matrix supplied to this norm in negativity is the partial transpose of the density matrix.",
+      "nonvacuity": "The norm is finite on all such matrices and the definition gives zero for a positive trace-one partial transpose.",
+      "quantifiers": "The trace norm is defined for complex square matrices indexed by the computational basis of any n.",
+      "scope_and_credit": "Wu et al. use the bipartite negativity of Vidal and Werner [22] in Eq. (11). The following sentence specifies the trace norm used in that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality p = q is reflexive. The p = 0 and q = 1 endpoints are included as in the source discussion.",
+      "clause": "closed-probability-order",
+      "conclusion": "Both occurrences of rgState use the same G and both occurrences of negativity use the same A.",
+      "definitions": "The shared real variable order in Lean is 0 ≤ p, p ≤ q and q ≤ 1, which places each probability in the unit interval.",
+      "dependencies": "This row uses the real linear order and the already defined graph-state mixture and negativity.",
+      "hypotheses": "No hypothesis of distinct probabilities or of connectedness is imposed on the graph or on either part.",
+      "nonvacuity": "Pairs such as p = 1/2 and q = 1 satisfy all three hypotheses, including for graphs with edges.",
+      "quantifiers": "For each G and A the target quantifies over all pairs of real numbers p and q.",
+      "scope_and_credit": "The endpoint interpretation is explicit in p. 3, §III and in the p. 5, §V paragraph posing the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted both for equal parameters and for different parameters with equal negativity.",
+      "clause": "nondecreasing-direction",
+      "conclusion": "The lower probability is on the left of the weak inequality. This encodes the affirmative nondecreasing proposition.",
+      "definitions": "The function compared is exactly the negativity of the randomized graph state across the designated cut.",
+      "dependencies": "The proposition depends on the local rgState and negativity definitions and the real order relation.",
+      "hypotheses": "The ordered pair satisfies 0 ≤ p ≤ q ≤ 1 and each pair is evaluated with a common graph and cut.",
+      "nonvacuity": "The universal question applies to nontrivial cuts of connected graphs with distinct admissible probabilities.",
+      "quantifiers": "The claim is universal in graphs, cuts and admissible ordered parameter pairs, with n ranging over all finite sizes.",
+      "scope_and_credit": "Wu et al. ask the open question on p. 5, §V. TrureTuring credits a later formal refutation of the positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "077c2c105358f4167db31cca23df4384d8831e2432e9f4282ea8661712084888",
+  "repository": "lean4human/L4H-20261209-162051-5857-WuRandomizedGraphNegativityMonotonicity",
+  "reviewer_operation": "site-review-NwKnSWdh5i13nFzhEaAobfqu6cJz3NC6JBgBQDhGsRA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source records the finite simple graph and computational basis, the controlled-Z preparation of each spanning-subgraph ket, the independent edge mixture, the fixed cut, the trace norm and normalized negativity, and the full order hypothesis and comparison. These clauses cover the affirmative statement of the p. 5 §V question, read with pp. 2–3 and Eqs. (1), (4) and (11). The separate GME monotonicity and witness questions in §VI use other quantities.",
+  "source_digest": "ab759c520368bc0293314d54c3298e62b6481efe8535703a71666079c9e73436",
+  "target_id": "proposition"
+}
