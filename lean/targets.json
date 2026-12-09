@@ -9,5 +9,39 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162051-5857-WuRandomizedGraphNegativityMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple graph, with one qubit at each vertex. For an edge set $F\\subseteq E$, let $|F\\rangle$ be the graph state of the spanning subgraph $(V,F)$ given by\n$$\n|F\\rangle=\\left(\\prod_{\\{a,b\\}\\in F}\\mathrm{CZ}_{ab}\\right)|+\\rangle^{\\otimes |V|},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\nFor $p\\in[0,1]$, define its randomized graph state by\n$$\n\\rho_G^p=\\sum_{F\\subseteq E} p^{|F|}(1-p)^{|E\\setminus F|}|F\\rangle\\langle F|.\n$$\nFor a bipartition $A\\mid(V\\setminus A)$, write $\\Gamma_A$ for partial transposition on $A$ in the computational basis. The negativity is\n$$\nN_A(\\rho)=\\frac{\\|\\rho^{\\Gamma_A}\\|_1-1}{2},\n\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n$$\nFor every such graph, every bipartition, and all real $0\\le p\\le q\\le 1$, does the inequality\n$$\nN_A(\\rho_G^p)\\le N_A(\\rho_G^q)\n$$\nhold?",
+          "title": "Wu et al.’s monotonicity question for the negativity of randomized graph states",
+          "value": "Determines whether increasing the success probability of the entangling gates always preserves or increases the negativity across any fixed cut."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限简单图，每个顶点对应一个量子比特。对任意边集 $F\\subseteq E$，令 $|F\\rangle$ 为生成子图 $(V,F)$ 对应的图态，其定义为\n$$\n|F\\rangle=\\left(\\prod_{\\{a,b\\}\\in F}\\mathrm{CZ}_{ab}\\right)|+\\rangle^{\\otimes |V|},\n\\qquad |+\\rangle=\\frac{|0\\rangle+|1\\rangle}{\\sqrt{2}}.\n$$\n对 $p\\in[0,1]$，定义 $G$ 的随机化图态\n$$\n\\rho_G^p=\\sum_{F\\subseteq E} p^{|F|}(1-p)^{|E\\setminus F|}|F\\rangle\\langle F|.\n$$\n对二分割 $A\\mid(V\\setminus A)$，记 $\\Gamma_A$ 为在计算基下对 $A$ 作部分转置。负性的定义为\n$$\nN_A(\\rho)=\\frac{\\|\\rho^{\\Gamma_A}\\|_1-1}{2},\n\\qquad \\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n$$\n问题是，对于满足 $0\\le p\\le q\\le 1$ 的实数 $p,q$，下式是否对每个这样的图及每个二分割成立。\n$$\nN_A(\\rho_G^p)\\le N_A(\\rho_G^q)\n$$",
+          "title": "Wu 等人关于随机化图态负性单调性的问题",
+          "value": "判定在固定图与二分割下，提高纠缠门的成功概率是否总能保持或提高负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jun-Yi Wu",
+          "Matteo Rossi",
+          "Hermann Kampermann",
+          "Simone Severini",
+          "Leong Chuan Kwek",
+          "Chiara Macchiavello",
+          "Dagmar Bruß"
+        ],
+        "locator": "p. 5, §V, final paragraph in the right column, after Eq. (11) and the discussion of Fig. 2. “However, even though this conjecture is supported by numerical evidence, it is an open question whether the monotonic behavior of the negativity in terms of the randomness p is a common feature to all RG states.”",
+        "path": "README.md",
+        "prior_credit": "Wu et al. defined randomized graph states and reported numerical monotonicity for the small complete and star graph examples in Fig. 2. The TrureTuring contributors supplied the formal refutation. For $K_{3,3}$ cut into its two vertex classes, the negativity at $p=97/100$ exceeds its value at $q=1$.",
+        "revision": "e6edcf3ed3be287028bab08e49f13058be28302d",
+        "sha256": "ab759c520368bc0293314d54c3298e62b6481efe8535703a71666079c9e73436"
+      },
+      "state": "preparing",
+      "target_digest": "79ef744b2784e2529a23507da88be128e8584fa4a0fe44eb66f81890d94247ae"
+    }
+  }
 }
