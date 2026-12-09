@@ -24,6 +24,30 @@
           "value": "判定在固定图与二分割下，提高纠缠门的成功概率是否总能保持或提高负性。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint states are the all-plus product and the full graph state. The order is reflexive at p = q. A trivial cut gives trace norm one because the partial transpose then preserves positivity.",
+        "correspondence": {
+          "conclusion": "The proposition asserts the weak inequality from negativity at p to negativity at q. The paper describes the direction as increasing and includes the two endpoint states in its motivation.",
+          "correspondence": "A finite vertex set can be relabeled by Fin n. Subsets of the edge set index the spanning-subgraph mixture, and subsets of the vertex labels index the cuts.",
+          "definitions": "The graph-state preparation in §II.C and Eq. (1), the randomization in §III and Eq. (4), and the negativity in §V and Eq. (11) are represented by the local finite-matrix definitions.",
+          "hypotheses": "The graph is finite and simple. Each edge is retained independently with the common probability, and the graph and cut are fixed when 0 ≤ p ≤ q ≤ 1 is used.",
+          "reviewer": "site-review-NwKnSWdh5i13nFzhEaAobfqu6cJz3NC6JBgBQDhGsRA",
+          "scope": "The question concerns bipartite negativity for the full randomized density matrix. The small complete and star graphs in Fig. 2 are numerical evidence for the general question.",
+          "source_statement": "The final paragraph of §V, p. 5, asks whether the observed monotonicity of the negativity in p holds for all randomized graph states, across all cuts."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines each graph-state and negativity operation in the target. TrureTuring is cited for the subsequent disproof.",
+        "domains": "Vertices are labeled by Fin n, basis labels are bit-valued functions on the vertices, adjacency is decidable, matrices are complex, and the probabilities and negativity are real.",
+        "evidence": {
+          "audit_sha256": "5793571fd710d8dfc2df71e569e362e9d9f79347fe42ff5957c07242c145279d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "077c2c105358f4167db31cca23df4384d8831e2432e9f4282ea8661712084888"
+        },
+        "nonvacuity": "Connected graphs with crossing edges already furnish nontrivial two-sided cuts. There exist distinct ordered probabilities in the unit interval for each graph and cut.",
+        "preparer": "site-publication-e6edcf3ed3be287028bab08e49f13058be28302d",
+        "reviewer": "site-review-NwKnSWdh5i13nFzhEaAobfqu6cJz3NC6JBgBQDhGsRA",
+        "source_sha256": "ab759c520368bc0293314d54c3298e62b6481efe8535703a71666079c9e73436",
+        "target_digest": "79ef744b2784e2529a23507da88be128e8584fa4a0fe44eb66f81890d94247ae"
+      },
       "source": {
         "authors": [
           "Jun-Yi Wu",
@@ -40,7 +64,7 @@
         "revision": "e6edcf3ed3be287028bab08e49f13058be28302d",
         "sha256": "ab759c520368bc0293314d54c3298e62b6481efe8535703a71666079c9e73436"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79ef744b2784e2529a23507da88be128e8584fa4a0fe44eb66f81890d94247ae"
     }
   }
